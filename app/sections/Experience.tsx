@@ -80,20 +80,25 @@ const ExperienceItem = ({
 
       {/* Collapsible details */}
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${open ? 'max-h-64 pb-6' : 'max-h-0'}`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
-        <p className="text-xs text-[var(--accent)]/80 italic mb-2">{company}</p>
-        <ul className="space-y-1.5">
-          {details.map((d) => (
-            <li
-              key={d}
-              className="flex gap-2 text-sm text-foreground/65 leading-relaxed"
-            >
-              <span className="mt-1.5 block w-1 h-1 rounded-full bg-[var(--accent-hover)]/50 flex-shrink-0" />
-              {d}
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-hidden min-h-0">
+          <p className="text-xs text-[var(--accent)]/80 italic mb-2">
+            {company}
+          </p>
+          <ul className="space-y-1.5">
+            {details.map((d) => (
+              <li
+                key={d}
+                className="flex gap-2 text-sm text-foreground/65 leading-relaxed"
+              >
+                <span className="mt-1.5 block w-1 h-1 rounded-full bg-[var(--accent-hover)]/50 flex-shrink-0" />
+                {d}
+              </li>
+            ))}
+          </ul>
+          <div className="pb-6" />
+        </div>
       </div>
     </div>
   );
